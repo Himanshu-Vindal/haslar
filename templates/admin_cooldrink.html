@@ -1,0 +1,105 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block body %}
+    <div class="container-fluid sb2">
+        <div class="row">
+        
+            <div class="sb2-2">
+                <div class="sb2-2-2">
+                    <ul>
+                        <li><a href="#"><i class="fa fa-home" aria-hidden="true"></i> Home</a>
+                        </li>
+                     
+                    </ul>
+                </div>
+                <div class="sb2-2-3">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="box-inn-sp">
+                                <div class="inn-title">
+
+                                    <ul id="dr-users" class="dropdown-content">
+                                        <li><a href="#!">Add New</a>
+                                        </li>
+                                        <li><a href="#!">Edit</a>
+                                        </li>
+                                        <li><a href="#!">Update</a>
+                                        </li>
+                                        <li class="divider"></li>
+                                        <li><a href="#!"><i class="material-icons">delete</i>Delete</a>
+                                        </li>
+                                        <li><a href="#!"><i class="material-icons">subject</i>View All</a>
+                                        </li>
+                                    </ul>
+
+                                    <!-- Dropdown Structure -->
+
+                                </div>
+                                <div class="tab-inn">
+                                    <div class="table-responsive table-desi">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Image</th>
+                                                    <th>Diss Name</th>
+                                                    <th>Diss Discription</th>
+                                                    <th>Price</th>
+                                                    <th>Before Price</th>
+                                                  
+                                                    <th>Update</th>
+                                                    <th>Delete</th>
+
+                                                    
+                                                    
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for p in products %}
+                                                <tr>
+                                                    <td><span class="list-img">{% if p.diss_image and p.diss_image.url %}
+                                                        <img class="image-default" src="{{ p.diss_image.url }}" alt="Error">
+                                                        {% else %}
+                                                        <p>No image available</p>
+                                                        {% endif %}
+                                           
+                                                        </span>
+                                                    </td>
+                                                    <td>{{ p.dis_name }}</td>
+                                                    <td>{{ p.dis_dic }}</td>
+                                                    <td>{{ p.price1 }}</td>
+                                                    <td>{{ p.price2 }}</td>
+                                                    
+                                                    <td><a class="btn btn-primary btn-xs" href="{% url 'update-cooldrink' p.id %}"><span class="glyphicon glyphicon-edit"></span></a></td>
+                                                    <td><a class="btn btn-danger btn-xs" href="{% url 'delete-cooldrink' p.id  %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+                                                </tr>
+                                                
+                                                {% endfor %}
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--== BOTTOM FLOAT ICON ==-->
+    <section>
+        <div class="fixed-action-btn vertical">
+            <a class="btn-floating btn-large red pulse" href="{% url 'admin-add-cooldrink' %}">
+                <i  class="fa fa-plus" aria-hidden="true"></i>
+            </a>
+          
+        </div>
+    </section>
+
+    <!--======== SCRIPT FILES =========-->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/materialize.min.js"></script>
+    <script src="js/custom.js"></script>
+{% endblock%}

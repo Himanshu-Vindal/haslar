@@ -1,0 +1,59 @@
+{% extends 'admin_base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+{% block body %}
+<div class="container-fluid sb2">
+    <div class="row">
+     
+        <div class="sb2-2">
+            <div class="sb2-2-2">
+              
+            </div>
+            <div class="sb2-2-add-blog sb2-2-1">
+                <div class="box-inn-sp">
+                    
+                    <div class="bor">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="container register-form">
+                              <div class="form">
+                                <div class="note">
+                                  <p>Update image</p>
+                                </div>
+                                <div class="form-content">
+                                  <div class="row">
+                                    <div class="col-md-6">
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="form-group">
+                                        {% render_field productForm.about_image class="form-control" placeholder="Product-Image" %}
+                                      </div>          
+                                    </div>
+                              
+                           
+                                
+                              
+                                 
+                                  </div>
+                                  <button type="submit" class="btnSubmit">Update</button>
+                                </div>
+                              </div>
+                            </div>
+                          </form>
+                          
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--== BOTTOM FLOAT ICON ==-->
+
+
+<!--======== SCRIPT FILES =========-->
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/materialize.min.js"></script>
+<script src="js/custom.js"></script>
+{% endblock %}

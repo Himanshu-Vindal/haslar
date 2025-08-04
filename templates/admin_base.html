@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<!-- Mirrored from rn53themes.net/themes/demo/lava-admin/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 25 Feb 2025 17:59:11 GMT -->
+<head>
+    <title>Hustlers Admin Panel</title>
+    <!--== META TAGS ==-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!--== FAV ICON ==-->
+    <link rel="shortcut icon" href="images/fav.ico">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600|Quicksand:300,400,500" rel="stylesheet">
+
+    <!-- FONT-AWESOME ICON CSS -->
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+
+    <!--== ALL CSS FILES ==-->
+    <link rel="stylesheet" href="{% static 'assets/style/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/style/mob.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/style/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/style/materialize.css' %}" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+</head>
+
+<body>
+    <!--== MAIN CONTRAINER ==-->
+    <div class="container-fluid sb1">
+        <div class="row">
+            <!--== LOGO ==-->
+            <div class="sb2-1">
+                <!--== USER INFO ==-->
+                <div class="sb2-12">
+                    <ul>
+                        <li><img src="{% static 'assets/img/logihs1.png' %}" alt="" style="background: black;">
+                        </li>
+                        <li>
+                            
+                        </li>
+                     
+                    </ul>
+                </div>
+                <!--== LEFT MENU ==-->
+                <div class="sb2-13">
+                    <ul class="collapsible" data-collapsible="accordion">
+                        <li><a href="{% url 'admin-dashboard' %}"><i class="fa fa-bar-chart" aria-hidden="true"></i> Dashboard</a>
+                        </li>
+                         <li><a href="{% url 'admin-slider' %}" class="collapsible-header">Home</a>
+                           
+                        </li>
+                        <li><a href="{% url 'admin-about' %}" class="collapsible-header">About</a>
+                           
+                        </li>
+                        <li><a href="{% url 'admin-person' %}" class="collapsible-header">Person</a>
+      
+                        </li>
+                        <li><a href="javascript:void(0)" class="collapsible-header active"><i class="fa fa-list-ul" aria-hidden="true"></i>Home Sliders</a>
+                            <div class="collapsible-body left-sub-menu">
+                                <ul>
+                                    <li><a href="{% url 'admin-slider4' %}" class="collapsible-header"><i class="fa fa-user" aria-hidden="true"></i>Menu</a></li>
+                                    <li><a href="{% url 'admin-slider2' %}" class="collapsible-header"><i class="fa fa-user" aria-hidden="true"></i>Tiffin Services</a></li>
+                        <li><a href="{% url 'admin-slider3' %}" class="collapsible-header"><i class="fa fa-user" aria-hidden="true"></i>Special Dishes</a></li>
+
+                    </ul>
+                </div>
+            
+
+                        </li>
+                        <li><a href="javascript:void(0)" class="collapsible-header active"><i class="fa fa-list-ul" aria-hidden="true"></i>Food</a>
+                            <div class="collapsible-body left-sub-menu">
+                                <ul>
+                        <li><a href="{% url 'admin-menu' %}" class="collapsible-header"><i class="fa fa-user" aria-hidden="true"></i>Break-Fast</a></li>
+                        <li><a href="{% url 'admin-dinner' %}" class="collapsible-header"><i class="fa fa-user" aria-hidden="true"></i>Dinner</a></li>
+                        <li><a href="{% url 'admin-lunch' %}" class="collapsible-header"><i class="fa fa-user" aria-hidden="true"></i>Lunch</a></li>
+                        <li><a href="{% url 'admin-cooldrink' %}" class="collapsible-header"><i class="fa fa-user" aria-hidden="true"></i>Cool-Drink</a></li>
+                    </ul>
+                </div>
+            
+
+                        </li>
+                        </li>
+                    </ul>
+
+                       
+                </div>
+            </div>
+
+
+
+            <div class="col-md-2 col-sm-3 col-xs-6 sb1-1">
+                <a href="#" class="btn-close-menu"><i class="fa fa-times" aria-hidden="true"></i></a>
+                <a href="#" class="atab-menu"><i class="fa fa-bars tab-menu" aria-hidden="true"></i></a>
+                <!-- <a href="#" class="logo"><img src="{% static 'images/logo1.png' %}" alt="" /> -->
+                </a>
+            </div>
+            <!--== SEARCH ==-->
+            <div class="col-md-6 col-sm-6 mob-hide">
+                <form style="margin-left: 114px;" class="app-search" method="GET" action="">
+                    <input type="text" name="query" placeholder="Search..." class="form-control">
+                </form>
+            </div>
+            <!--== NOTIFICATION ==-->
+           
+            <!--== MY ACCCOUNT ==-->
+            <div class="col-md-2 col-sm-3 col-xs-6">
+                <!-- Dropdown Trigger -->
+          
+                <!-- Dropdown Structure -->
+                           </div>
+                           <li>
+                            <form method="post" action="{% url 'adminlogout' %}">
+                                {% csrf_token %}
+                                <button type="submit" style="all: unset; cursor: pointer;">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                       <li style="list-style-type: none;
+                        margin-top: 20px;
+                        text-decoration: none;
+        
+                        margin-left: 10px;"><a href="/@@@@admin/change-password/">Forget_password</a></li>
+        </div>
+        
+    </div>
+
+
+    {% block body %}
+
+
+    {% endblock %}
+    
+    <script src="{% static 'assets/script/jquery.min.js' %}"></script>
+    <script src="{% static 'assets/script/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/script/materialize.min.js' %}"></script>
+    <script src="{% static 'assets/script/custom.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,1074 @@
+{% extends "base.html" %}
+{% block body %}
+{% load static %}
+<style>
+    /* Existing styles (unchanged mostly) */
+    #id_person {
+        border: 1px solid #fff1;
+        width: 235px;
+        height: 47px;
+        background: var(--cr-dark1);
+        color: #999;
+    }
+
+    .overlay-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+        top: 40%;
+        transform: translateY(-50%);
+    }
+
+    .video-hero {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .video-hero video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
+
+    .swiper-slide {
+        width: 30vw;
+        height: 30vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: scale(0.5) rotate(90deg);
+        transition: all 1s ease;
+        overflow: hidden;
+    }
+
+    .swiper-slide-active {
+        transform: scale(1) rotate(0deg);
+    }
+
+    .image-box {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        border-radius: 50%;
+    }
+
+    /* ✅ Responsive Fix Starts */
+
+    @media (max-width: 768px) {
+        #id_person {
+            width: 100%;
+            max-width: 90%;
+            height: 45px;
+            font-size: 14px;
+        }
+
+        .overlay-content {
+            top: 30%;
+            padding: 10px;
+        }
+
+        .swiper-slide {
+            width: 60vw;
+            height: 60vw;
+            transform: scale(0.5) rotate(90deg);
+        }
+
+        .swiper-slide-active {
+            transform: scale(1) rotate(0deg);
+        }
+
+        .image-box {
+            width: 100%;
+            height: 100%;
+        }
+
+        .image-box img {
+            object-fit: cover;
+        }
+            .tc-menu-st1 .menu-wrapper .list-item {
+        display: flex
+;
+    }
+    }
+
+    @media (max-width: 480px) {
+        .overlay-content {
+            top: 20%;
+        }
+
+        #id_person {
+            font-size: 12px;
+        }
+
+        .swiper-slide {
+            width: 80vw;
+            height: 80vw;
+        }
+            .tc-menu-st1 .menu-wrapper .list-item {
+        display: flex
+;
+    }
+    }
+    
+@media screen and (max-width: 991px) {
+    .tc-menu-st1 .menu-wrapper .list-item {
+        display: flex !important;
+    }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .tc-menu-st1 .menu-wrapper .list-item {
+        display: flex !important;
+    }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .tc-menu-st1 .menu-wrapper .list-item {
+        display: flex !important;
+    }
+}
+    /* ✅ Responsive Fix Ends */
+</style>
+
+
+<body class="home-st1">
+
+    <canvas class="banner_canvas" id="canvas_banner"></canvas>
+
+    <!-- ====== Start Loading ====== -->
+
+    <div class="loader-wrap">
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" width="100%" height="100%">
+            <defs>
+                <linearGradient id="path-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color: #000" />
+                    <stop offset="100%" style="stop-color: #555" />
+                </linearGradient>
+            </defs>
+            <path id="svg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z" fill="url(#path-gradient)"></path>
+        </svg>
+
+        <div class="loader-wrap-heading">
+            <div class="load-logo cont mb-50">
+                <img src="{% static 'assets/img/logihs1.png' %}" alt="" class="">
+            </div>
+            <div class="load-text">
+                <span>H</span>
+                <span>U</span>
+                <span>S</span>
+                <span>T</span>
+                <span>L</span>
+                <span>E</span>
+                <span>R</span>
+                <span>S</span>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Start fixed menu -->
+    <div class="fixed-menu">
+        <div class="food-slider">
+            <div class="swiper-wrapper">
+                {% for slider in slider4 %}
+                <div class="swiper-slide">
+                    <a href="#" class="dish-card">
+                        <div class="img">
+                            <img src="{{ slider.slider_image.url }}" alt="{{ slider.diss_name }}">
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="food-text-slider">
+            <div class="swiper-wrapper">
+                {% for slider in slider4 %}
+                <div class="swiper-slide">
+                    <div class="text-card">
+                        <h2> {{ slider.diss_name }} </h2>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="circle"></div>
+        <span class="clss"><i class="fa fa-times-circle" aria-hidden="true"></i></span>
+    </div>
+    <!--  End fixed menu  -->
+
+
+    <div id="scrollsmoother-container">
+
+
+        <!--  Start navbar  -->
+        <div class="tc-topNav-st1">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-lg-4">
+                        <p class="welcome"> Welcome to our Hustlers cafe </p>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="logo th-50 my-4 my-lg-0">
+                            <img src="{% static 'assets/img/logihs1.png' %}" alt="" class="img-contain">
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="social-links text-center text-lg-end">
+                            <a href="https://www.facebook.com/people/Hustlers-Caf%C3%A9/61557231926101/#"> <i class="fa fa-facebook" aria-hidden="true"></i>
+                            </a>
+                            <a href="#"> <i class="fa fa-linkedin" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.instagram.com/hustlerscafejaipur/" target="_blank">
+                                <i class="fa fa-instagram" aria-hidden="true"></i>
+                            </a>
+                            <a href="#"> <i class="fa fa-twitter" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ------------- -->
+        <nav class="navbar navbar-expand-lg navbar-dark tc-navbar-st1">
+            <div class="container-fluid">
+                <div class="nav-icons">
+                    <div class="menu-item">
+                        <a class="nav-link side_menu_btn" href="#"> Menu </a>
+                    </div>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse order-last order-lg-0" id="navbarSupportedContent">
+                    <ul class="navbar-nav mx-auto sub-font">
+
+                        <li>
+                            <!-- <a class="nav-link dropdown-toggle" href="index.php" role="button"  aria-expanded="false">
+                                Homes
+                            </a> -->
+                            <a class="nav-link " href="{% url 'home' %}" role="button" aria-expanded="false">
+                                Homes
+                                <i class="fa fa-home" aria-hidden="true"></i>
+                            </a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <!-- <a class="nav-link" href="rangtalesart.php">Rangtales Art</a> -->
+                            <a class="nav-link" href="#">About</a>
+
+                        </li>
+                    </ul>
+                </div>
+                <a href="#make_a_reservation"
+                    class="butn bg-red1 text-white rounded-pill size-1 d-none d-lg-inline-block"> <span> Book a Table +
+                    </span> </a>
+            </div>
+        </nav>
+        <!--  End navbar  -->
+
+
+
+
+
+
+        <header class="tc-header-st1">
+            {% for p in slider %}
+            <section class="video-hero">
+
+
+                {% if p.slider_image and p.slider_image.url %}
+                <img src="{{ p.slider_image.url }}" alt="" width="100%">
+
+                {% else %}
+                <p>No image available</p>
+                {% endif %}
+
+
+            
+            </section>
+            {% endfor %}
+        </header>
+        <!--  End header  -->
+
+
+        <!--Contents-->
+        <main>
+
+            <!--  Start about  -->
+            <section class="tc-about-st1">
+                <div class="container">
+
+                    <div class="content wow fadeIn slow" data-wow-delay="0.2s">
+                        <div class="row">
+                            <div class="col-lg-5 offset-lg-1">
+                                {% for p in about %}
+                                <div class="img1 th-500 overflow-hidden">
+                                    {% if p.about_image and p.about_image.url %}
+                                    <img src="{{ p.about_image.url }}" alt="" class="img-cover">
+
+                                    {% else %}
+                                    <p>No image available</p>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-5 offset-lg-1">
+                                <div class="info">
+                                    <div class="text fsz-16 mb-20">
+                                        Hustler Café isn’just a café—it’vibrant escape for those who chase goals,
+                                        not clocks. Every detail here is crafted to energize your mind and uplift your
+                                        mood. With a bold, urban-inspired aesthetic and a buzz of creativity in the air,
+                                        it’s the perfect hangout for thinkers, creators, and everyday hustlers. Whether
+                                        you're catching up with friends, brainstorming your next big idea, or just
+                                        taking a break from the grind, Hustler Café welcomes you to a space that feels
+                                        alive and full of purpose.
+                                    </div>
+
+                                    <div class="text fsz-16 mb-20">
+                                        We’re committed to quality that matches your hustle. From handpicked coffee
+                                        beans to fresh, flavorful bites, every item on our menu is designed to delight
+                                        your senses and fuel your momentum. Enjoy rich espresso, refreshing teas, and
+                                        indulgent treats that make every visit a moment to look forward to. At Hustler
+                                        Café, it’s not just about food and drinks—it’s about motivation in every sip,
+                                        and community in every corner.
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <!--  End about  -->
+
+            <!--  Start blog  -->
+            <section class="tc-blog-st1">
+                <div class="container">
+                    <div class="section-head-st1 text-center col-lg-6 mx-auto mb-50 wow fadeIn slow"
+                        data-wow-delay="0.2s">
+                        <div class="icon th-50 mb-20">
+                            <img src="{% static 'assets/img/vec2.svg' %}" alt="" class="img-contain">
+                        </div>
+                        <h2 class="fsz-50 mb-20"> Best Services </h2>
+                        <div class="text fsz-16"> Hustlers Café is the perfect destination for those who appreciate good food and a great atmosphere. Our menu offers a wide variety of flavorful dishes, from indulgent snacks to hearty meals, all prepared with fresh ingredients. The cozy and vibrant ambience makes it an ideal spot for casual hangouts, dates, or even working remotely </div>
+                    </div>
+                    <div class="posts-slider wow fadeIn slow" data-wow-delay="0.2s">
+                        <div class="swiper-wrapper">
+                            {% for p in slider2 %}
+                            <div class="swiper-slide">
+                                <div class="post-card">
+                                    <div class="img">
+                                        <!-- <img src="{% static 'assets/img/tifin1.jpg' %}" alt="" class="img-cover"> -->
+                                        {% if p.slider_image and p.slider_image.url %}
+                                        <img src="{{ p.slider_image.url }}" alt="" class="img-cover">
+
+                                        {% else %}
+                                        <p>No image available</p>
+                                        {% endif %}
+                                        <span class="date">Small</span>
+                                    </div>
+                                    <div class="info">
+                                        <div class="top-inf">
+
+                                        </div>
+                                        <!-- <h3> <a href="#" class="fsz-30 text-capitalize">Regular Tiffin </a> </h3> -->
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+
+
+                        </div>
+                     
+
+                        <div class="slider-controls df-center">
+                            <div class="swiper-prev"> <i class="fa fa-long-arrow-left" aria-hidden="true"></i> </div>
+                            <div class="swiper-pagination swiper-pagination-light"></div>
+                            <div class="swiper-next"> <i class="fa fa-long-arrow-right" aria-hidden="true"></i> </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--  End blog  -->
+
+            <!--  Start reservation  -->
+            <section class="tc-reservation-st1" style="margin-bottom: 40px;">
+                <div class="container">
+                    <div class="reservation-card wow fadeIn slow" data-wow-delay="0.2s">
+                        <div class="title text-center">
+                            <h2 class="fsz-50 mb-20"> Contact-Us</h2>
+                            <div class="text fsz-16"> We'd Love to Hear from You </div>
+                        </div>
+                        <form action="#" class="form">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-5">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="Full Name" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="(+91 666 777 88 99)" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <input type="email" placeholder="Enter Email" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="Enter Message" class="form-control">
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="text-center">
+                                <a href="#" class="butn bg-red1 text-white rounded-pill size-1 mt-50"> <span> Submit </span> </a>
+                            </div>
+                        </form>
+                        <img src="{% static 'assets/img/res_bg.png' %}" alt="" class="bg">
+                        <img src="{% static 'assets/img/res_imgs.png' %}" alt="" class="imgs">
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="tc-blog-st1">
+                <div class="container">
+                    <div class="section-head-st1 text-center col-lg-6 mx-auto mb-50 wow fadeIn slow"
+                        data-wow-delay="0.2s">
+                        <div class="icon th-50 mb-20">
+                            <img src="{% static 'assets/img/vec2.svg' %}" alt="" class="img-contain">
+                        </div>
+                        <h2 class="fsz-50 mb-20"> Our Special Dishes </h2>
+                        <div class="text fsz-16"> Each dish is made with the freshest ingredients and a touch of
+                            creativity to bring unique flavors to your table. </div>
+                    </div>
+                    <div class="posts-slider wow fadeIn slow" data-wow-delay="0.2s">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="post-card">
+                                    <div class="img">
+                                        <!-- <img src="{% static 'assets/img/fress.jpg' %}" alt="" class="img-cover"> -->
+
+
+                                    </div>
+                                    <div class="info">
+                                        <div class="top-inf">
+
+                                        </div>
+                                        <h3></h3>
+                                    </div>
+                                </div>
+                            </div>
+                            {% for p in slider3 %}
+                            <div class="swiper-slide">
+                                <div class="post-card">
+                                    <div class="img">
+                                        <!-- <img src="{% static 'assets/img/fress2.jpg' %}" alt="" class="img-cover"> -->
+                                        {% if p.slider_image and p.slider_image.url %}
+                                        <img src="{{ p.slider_image.url }}" alt="" class="img-cover">
+
+                                        {% else %}
+                                        <p>No image available</p>
+                                        {% endif %}
+
+                                    </div>
+                                    <div class="info">
+                                        <div class="top-inf">
+
+                                        </div>
+                                        <h3> </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+
+
+                        </div>
+                        <div class="slider-controls df-center">
+                            <div class="swiper-prev"> <i class="fa fa-long-arrow-left" aria-hidden="true"></i> </div>
+                            <div class="swiper-pagination swiper-pagination-light"></div>
+                            <div class="swiper-next"> <i class="fa fa-long-arrow-right" aria-hidden="true"></i> </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <div class="gallery" unique-script-id="w-w-dm-id" style="width: 100%;">
+                <div class="responsive-container-block bg" style="margin: auto;">
+                    <div class="responsive-container-block">
+                        <p class="text-blk title">
+                            Arts And Events
+                        </p>
+                        <p class="text-blk heading">
+                            Experience the Ultimate Blend of Art and Flavor at Pink Hash Tag Cafe!
+                        </p>
+                    </div>
+                    <div class="swiper-container mySwiper">
+                        <div class="swiper-wrapper">
+                            <!-- <a href="rangtalesart.html#typeOfArts">
+                            <div class="swiper-slide" style="height: 300px;">
+                                <img class="im" src="assets/img/haldi5.jpg">
+                              </div>
+                        </a> -->
+                            <div class="swiper-slide" style="height: 300px;">
+                                <img class="im" src="{% static 'assets/img/haldi5.jpg' %}">
+                                <a href="{% static 'rangtalesart.html#events' %}"
+                                    class="butn bg-red1 text-white rounded-pill size-1 mt-50"
+                                    style="position: absolute; bottom: 23px; left: 30%;"> <span> Know More </span> </a>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <img class="im image-block" src="{% static 'assets/img/mhendi5.jpg' %}">
+                                <a href="rangtalesart.html#events"
+                                    class="butn bg-red1 text-white rounded-pill size-1 mt-50"
+                                    style="position: absolute; bottom: 23px; left: 30%;"> <span> Know More </span> </a>
+                            </div>
+                            <div class="swiper-slide" style="height: 300px;">
+                                <img class="im" src="{% static 'assets/img/pant6.jpg' %}">
+                                <a href="rangtalesart.html#typeOfArts"
+                                    class="butn bg-red1 text-white rounded-pill size-1 mt-50"
+                                    style="position: absolute; bottom: 23px; left: 30%;"> <span> Know More </span> </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--  Start menu  -->
+                <section class="tc-menu-st1">
+                    <div class="container">
+                        <div class="section-head-st1 text-center col-lg-6 mx-auto mb-50 wow fadeIn slow"
+                            data-wow-delay="0.2s">
+                            <div class="icon th-50 mb-20">
+                                <img src="{% static 'assets/img/vec2.svg' %}" alt="" class="img-contain">
+                            </div>
+                            <h2 class="fsz-50 mb-20"> Our Special Menus </h2>
+                            <div class="text fsz-16"> Indulge in our signature creations, crafted with love and care.
+                                Savor the harmony of flavors, textures, and presentation. Discover new favorites, from
+                                classic dishes to innovative twists. Treat your taste buds to a culinary journey! </div>
+                        </div>
+                        <div class="menu-wrapper wow fadeIn slow" data-wow-delay="0.2s" id="foodMenu">
+                            <div class="row gx-5">
+                                <div class="col-lg-6">
+                                    <div class="menu-list">
+                                        <h5 class="fsz-30 sub-font1"> Breakfast </h5>
+                                        {% for p in menu %}
+                                        <div class="list-item">
+                                            <div class="img">
+                                                <img src="{{ p.diss_image.url }}" alt="{{ slider.diss_name }}"
+                                                    class="img-cover">
+                                            </div>
+                                            <div class="inf">
+                                                <h6 class="fsz-20 mb-15"> {{ p.dis_name }} </h6>
+                                                <p class="fsz-16">{{ p.dis_dic }}
+                                                </p>
+                                            </div>
+                                            <div class="price">
+                                                <div class="new-price fsz-24 text-white"> ₹{{ p.price1 }} </div>
+                                                <div class="old-price fsz-16 text-decoration-line-through">
+                                                    ₹{{p.price2}} </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+
+                                    </div>
+                                    <div class="menu-list mt-50">
+                                        <h5 class="fsz-30 sub-font1"> Dinner </h5>
+                                        {% for p in dinner %}
+                                        <div class="list-item">
+                                            <div class="img">
+                                                <img src="{{ p.diss_image.url }}" alt="{{ p.dis_name }}"
+                                                    class="img-cover">
+                                            </div>
+                                            <div class="inf">
+                                                <h6 class="fsz-20 mb-15"> {{ p.dis_name }} </h6>
+                                                <p class="fsz-16"> {{ p.dis_dic }} </p>
+                                            </div>
+                                            <div class="price">
+                                                <div class="new-price fsz-24 text-white"> ₹ {{ p.price1 }} </div>
+                                                <div class="old-price fsz-16 text-decoration-line-through">
+                                                    ₹{{p.price2}} </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="menu-list">
+                                        <h5 class="fsz-30 sub-font1"> Lunch </h5>
+                                        {% for p in lunch %}
+                                        <div class="list-item">
+                                            <div class="img">
+                                                <img src="{{ p.diss_image.url }}" alt="{{ p.dis_name }}"
+                                                    class="img-cover">
+                                            </div>
+                                            <div class="inf">
+                                                <h6 class="fsz-20 mb-15"> {{ p.dis_name }} </h6>
+                                                <p class="fsz-16"> {{ p.dis_dic }} </p>
+                                            </div>
+                                            <div class="price">
+                                                <div class="new-price fsz-24 text-white"> ₹{{p.price1}} </div>
+                                                <div class="old-price fsz-16 text-decoration-line-through">
+                                                    ₹{{p.price2}} </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+
+                                    </div>
+                                    <div class="menu-list mt-50">
+                                        <h5 class="fsz-30 sub-font1"> Cool Drinks </h5>
+                                        {% for p in cool %}
+                                        <div class="list-item">
+                                            <div class="img">
+                                                <img src="{{ p.diss_image.url }}" alt="{{ p.dis_name }}"
+                                                    class="img-cover">
+                                            </div>
+                                            <div class="inf">
+                                                <h6 class="fsz-20 mb-15"> {{p.dis_name}} </h6>
+                                                <p class="fsz-16">{{p.dis_dic}}</p>
+                                            </div>
+                                            <div class="price">
+                                                <div class="new-price fsz-24 text-white"> ₹{{p.price1}} </div>
+                                                <div class="old-price fsz-16 text-decoration-line-through">
+                                                    ₹{{p.price2}} </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="{% static 'assets/img/menu_pattern.png' %}" alt="" class="patt">
+                    <div style="width: 100%;">
+
+
+                    </div>
+                </section>
+                <!--  End menu  -->
+
+
+
+
+
+                <!--  Start reservation  -->
+                <section id="make_a_reservation" class="tc-reservation-st1" style="margin-bottom: 40px;">
+                    <div class="container">
+                        <div class="reservation-card wow fadeIn slow" data-wow-delay="0.2s">
+                            <div class="title text-center">
+                                <h2 class="fsz-50 mb-20"> Make a Reservation </h2>
+                                <div class="text fsz-16"> Get in touch with restaurant </div>
+                            </div>
+                            <form action="" method="POST" class="form">
+                                {% csrf_token %}
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-5">
+                                        <div class="form-group">
+                                            {{ form.name }}
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group">
+                                            {{ form.phone }}
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            {{ form.date }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+
+                                            {{ form.person }}
+
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="butn bg-red1 text-white rounded-pill size-1 mt-50">
+                                        <span>Book a Table +</span>
+                                    </button>
+                                </div>
+                            </form>
+
+
+                            <img src="{% static 'assets/img/res_bg.png' %}" alt="" class="bg">
+                            <img src="{% static 'assets/img/res_imgs.png' %}" alt="" class="imgs">
+                        </div>
+                    </div>
+                </section>
+                <!--  End reservation  -->
+
+
+
+
+
+                <!--  Start instagram  -->
+                <section class="tc-instagram-st1">
+                    <div class="cards wow fadeIn slow" data-wow-delay="0.2s">
+                        <div class="row gx-0 gx-lg-4">
+                            {% for p in slider5 %}
+                            <div class="col-lg-3 col-6">
+                                <a href="#" class="img">
+                                    <img src="{{ p.slider_image.url }}" alt="" class="img-cover">
+                                    <span class="icon"> <i class="fab fa-instagram"></i> </span>
+                                </a>
+                            </div>
+                            {% endfor%}
+                       
+                          
+                        </div>
+                    </div>
+                </section>
+                <!--  End instagram  -->
+
+
+        </main>
+        <!--End-Contents-->
+        <!--  Start footer  -->
+        <footer class="tc-footer-st1">
+            <div class="container">
+                <div class="foot-suscribe text-center">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <a href="#" class="foot-logo th-50 mb-20">
+                                <img src="{% static 'assets/img/logihs1.png' %}" alt="">
+                            </a>
+                            <p class="fsz-16 px-lg-5 mx-lg-5">   Hustlers Cafe is your cozy hangout spot for premium coffee, delicious snacks, and a chill atmosphere. Whether you want to work, relax, or catch up with friends — we've got the perfect vibe for every mood. </p>
+                            <div class="from-group">
+                                <input type="text" class="form-control" placeholder="Enter your email address...">
+                                <a href="#" class="butn bg-red1 text-white rounded-pill size-1"> <span> Subscribe Now +
+                                    </span> </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-links" style="text-align: center;">
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="links-group">
+                                <h6 class="fsz-20 mb-30 mt-5 mt-lg-0"> Social </h6>
+                                <ul class="links">
+                                    <li> <a href="https://www.facebook.com/people/Hustlers-Caf%C3%A9/61557231926101/#"> Facebook </a> </li>
+                                    <li> <a href="#"> Twitter </a> </li>
+                                    <li> <a href="https://www.instagram.com/hustlerscafejaipur/"> Instagram </a> </li>
+                                    <li> <a href="#"> Pinterest </a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="links-group">
+                                <h6 class="fsz-20 mb-30 mt-5 mt-lg-0"> More Service </h6>
+                                <ul class="links">
+                                    <li> <a href="#"> About us </a> </li>
+                                    <li> <a href="#"> Case Studies </a> </li>
+                                    <li> <a href="#"> Privacy Policy </a> </li>
+                                    <li> <a href="#"> Contact us </a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="links-group">
+                                <h6 class="fsz-20 mb-30 mt-5 mt-lg-0"> Working Hours </h6>
+                                <ul class="links links-m0">
+                                    <li> <a href="#"> SUNDAY TO SATURDAY </a> </li>
+                                    <li> <a href="#" class="mb-30"> 10:30am – 10:30pm </a> </li>
+
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="links-group">
+                                <h6 class="fsz-20 mb-30 mt-5 mt-lg-0"> Contact </h6>
+                                <ul class="links links-m0">
+                                    <li> <a href="https://maps.app.goo.gl/5YZKe1xgD83XMmrG6" target="_blank"
+                                            class="mb-30">C‑314, Sangam Colony, Siddharth Nagar, Tonk Road, Jaipur, Rajasthan, India </a> </li>
+                                    <li> <a href="mailto:hustlers@gmail.com">
+                                            hustlers@gmail.com </a> </li>
+                                    <li> <a href="tel:+918824190436"> +91 87410 38695</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="foot">
+                    <p> <a href="#" class="text-white"> Hustlers </a>© 2024. All Rights Reserved. </p>
+                </div>
+            </div>
+        </footer>
+        <!--  End footer  -->
+
+
+    </div>
+
+
+    <!--  Start to top button  -->
+
+    <script src="{% static 'js/lib/jquery-3.0.0.min.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/jquery-migrate-3.0.0.min.js"></script> -->
+    <script src="{% static 'js/lib/jquery-migrate-3.0.0.min.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/bootstrap.bundle.min.js"></script> -->
+    <script src="{% static 'js/lib/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/wow.min.js"></script> -->
+    <script src="{% static 'js/lib/wow.min.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/jquery.fancybox.js"></script> -->
+    <script src="{% static 'js/lib/jquery.fancybox.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/lity.js"></script> -->
+    <script src="{% static 'js/lib/lity.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/swiper8-bundle.min.js"></script> -->
+    <script src="{% static 'js/lib/swiper8-bundle.min.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/jquery.waypoints.min.js"></script> -->
+    <script src="{% static 'js/lib/jquery.waypoints.min.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/jquery.counterup.js"></script> -->
+    <script src="{% static 'js/lib/jquery.counterup.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/smoke.js"></script> -->
+    <script src="{% static 'js/lib/smoke.js' %}"></script>
+
+    <!-- <script src="../common/assets/js/lib/parallaxie.js"></script> -->
+    <script src="{% static 'js/lib/parallaxie.js' %}"></script>
+
+    <!-- === Gsap === -->
+    <!-- <script src="../common/assets/js/gsap_lib/gsap.min.js"></script> -->
+    <script src="{% static 'js/gsap_lib/gsap.min.js' %}"></script>
+
+
+
+    <!-- <script src="../common/assets/js/gsap_lib/SplitText.min.js"></script> -->
+    <script src="{% static 'js/gsap_lib/SplitText.min.js' %}"></script>
+
+    <!-- === common === -->
+    <!-- <script src="../common/assets/js/common_js.js"></script> -->
+    <script src="{% static 'js/common_js.js' %}"></script>
+
+
+    <!-- ===== home scripts ===== -->
+    <script src="{% static 'assets/js/home_1_scripts.js' %}">
+
+        var selector = '.nav li';
+
+        $(selector).on('click', function () {
+            $(selector).removeClass('active');
+            $(this).addClass('active');
+        });
+
+
+
+
+    </script>
+    <script>
+        $(window).bind('load', function () {
+            const raf = function (entry) {
+                window.requestAnimationFrame(entry);
+            };
+            const random = function (min, max) {
+                max = max + 1;
+                return Math.floor(Math.random() * (max - min) + min);
+            }
+
+            var container = $('#container'),
+                cContainer = $('#c-container'),
+                c = document.getElementById('c'),
+                cx = c.getContext('2d'),
+                Particle,
+                canvas,
+                particleIndex = 0,
+                particles = {},
+                particleNum = 3,
+                w,
+                h,
+                cx,
+                mouseX,
+                mouseXOld,
+                mouseY,
+                mouseYOld,
+                color1 = 'rgba(4,13,44,1)',
+                color2 = 'rgba(76,36,157,1)',
+                particlesLoaded = false;
+
+            TweenMax.set(container, {
+                opacity: 1
+            });
+
+            c.width = $('#c').outerWidth();
+            c.height = $('#c').outerHeight();
+
+            w = c.width;
+            h = c.height;
+
+            //INITIAL CANVAS DRAW
+            cx.fillStyle = 'rgba(0,0,0,1)';
+            cx.fillRect(0, 0, c.width, c.height);
+
+            Particle = function () {
+                this.w = random(10, 100) * 0.05;
+                this.h = this.w;
+                this.initialR = this.w / 2;
+                this.r = this.w / 2;
+                this.rMult = this.r * 0.2;
+                this.x = (w / 2) - (this.w / 2);
+                this.y = (h / 2) - (this.h / 2);
+                this.vxInitial = 5;
+                this.vyInitial = this.vxInitial;
+                this.vx = this.vxInitial;
+                this.vy = this.vyInitial;
+                this.gravity = 0.95;
+                this.hue = random(0, 360);
+                this.saturation = 100;
+                this.light = 50;
+                this.lightInc = -0.1;
+                this.clusterLight = 50;
+                this.opacity = 1;
+                this.opacityChange = -0.005;
+                this.opacityEnd = 0;
+                this.opacityReversed = false;
+
+                this.lessThanX = false;
+                this.moreThanX = false;
+                this.lessThanY = false;
+                this.moreThanY = false;
+
+                this.counter = 0;
+                this.counterInc = random(1, 10) * 0.0001;
+                this.counterRate = random(-20, 20);
+
+                this.reachedXDestination = false;
+                this.reachedYDestination = false;
+
+                this.multiplierX = random(-50, 50);
+                this.multiplierY = random(-50, 50);
+
+                this.ran = random(0, 10) * 0.002;
+
+                this.placeInCluster = (random(1, 2) === 1);
+                particles[particleIndex] = this;
+                this.id = particleIndex;
+                particleIndex++;
+            }
+
+            Particle.prototype.draw = function () {
+                if (this.light > this.lightLimit) {
+                    this.light += this.lightInc;
+                }
+                this.counter += Math.sin(this.counterInc);
+                this.r += this.rMult;
+                if (this.r > this.w * 5) {
+                    this.rMult *= -1;
+                }
+                if (this.r < this.initialR) {
+                    this.rMult *= -1;
+                }
+                if (mouseX != null) {
+                    this.x += ((mouseX - w / 2) * Math.sin(this.multiplierX)) * Math.sin(this.ran) / 2 * (this.counter * 100);
+                    this.y += ((mouseY - h / 2) * Math.sin(this.multiplierY)) * Math.sin(this.ran) / 2 * (this.counter * 100);
+                } else {
+                    this.x += ((w * 0.05) * Math.sin(this.multiplierX)) * Math.sin(this.ran) / 2 * (this.counter * 100);
+                    this.y += ((h * 0.05) * Math.sin(this.multiplierY)) * Math.sin(this.ran) / 2 * (this.counter * 100);
+                }
+                this.vx *= this.gravity;
+                this.opacity += this.opacityChange;
+                if ((this.opacity < this.opacityEnd)) {
+                    delete particles[this.id];
+                }
+                cx.beginPath();
+                cx.fillStyle = `hsla(${this.hue},${this.saturation}%,${this.light}%,${this.opacity})`;
+                cx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                cx.fill();
+            }
+
+            function canvasFunction() {
+
+                cx.globalCompositeOperation = 'source-over';
+                cx.fillStyle = 'rgba(0,0,0,0.03)';
+                cx.fillRect(0, 0, w, h);
+                if (!particlesLoaded) {
+                    //                particlesLoaded = true;
+                    for (var i = 0; i < particleNum; i++) {
+                        new Particle();
+                    }
+                }
+                //        cx.globalCompositeOperation = 'lighter';
+                for (var i in particles) {
+                    particles[i].draw();
+                }
+                raf(canvasFunction);
+            }
+
+            raf(canvasFunction);
+
+            $(window).resize(function initial() {
+
+                c.width = $('#c').outerWidth();
+                c.height = $('#c').outerHeight();
+
+                w = c.width;
+                h = c.height;
+
+                return initial;
+            }());
+
+            function cursorEvents(e) {
+                mouseXOld = mouseX;
+                mouseYOld = mouseY;
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            }
+
+            window.addEventListener('mousemove', cursorEvents, false);
+        });
+    </script>
+    <script src="{% static 'js/gallery_link.js' %}"></script>
+
+</body>
+
+
+{% endblock %}
